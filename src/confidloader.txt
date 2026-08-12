@@ -1,0 +1,32 @@
+package model;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+import config.ConfigLoader;
+
+public class ConnexionDB {
+
+    public static Connection getConnection() {
+
+        try {
+
+            String host = ConfigLoader.get("db.host");
+            String port = ConfigLoader.get("db.port");
+            String db = ConfigLoader.get("db.name");
+            String user = ConfigLoader.get("db.user");
+            String password = ConfigLoader.get("db.password");
+
+            String url =
+                    "jdbc:mysql://" + host + ":" + port + "/" + db;
+
+            return DriverManager.getConnection(url,user,password);
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+}
